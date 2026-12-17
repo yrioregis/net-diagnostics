@@ -1,0 +1,1476 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NetDiagnostics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="17143739d2837f43===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#f7fafc',
+        'surface-dim': '#d7dadc',
+        'surface-bright': '#f7fafc',
+        'surface-container-lowest': '#ffffff',
+        'surface-container-low': '#f1f4f6',
+        'surface-container': '#ebeef0',
+        'surface-container-high': '#e5e9eb',
+        'surface-container-highest': '#e0e3e5',
+        'on-surface': '#181c1e',
+        'on-surface-variant': '#424751',
+        'inverse-surface': '#2d3133',
+        'inverse-on-surface': '#eef1f3',
+        'outline': '#727782',
+        'outline-variant': '#c2c6d3',
+        'surface-tint': '#165ead',
+        'primary': '#003f7b',
+        'on-primary': '#ffffff',
+        'primary-container': '#0056a4',
+        'on-primary-container': '#b0cdff',
+        'inverse-primary': '#a7c8ff',
+        'secondary': '#496800',
+        'on-secondary': '#ffffff',
+        'secondary-container': '#bff05e',
+        'on-secondary-container': '#4d6c00',
+        'tertiary': '#003f78',
+        'on-tertiary': '#ffffff',
+        'tertiary-container': '#1f5796',
+        'on-tertiary-container': '#aecdff',
+        'error': '#ba1a1a',
+        'on-error': '#ffffff',
+        'error-container': '#ffdad6',
+        'on-error-container': '#93000a',
+        'primary-fixed': '#d5e3ff',
+        'primary-fixed-dim': '#a7c8ff',
+        'on-primary-fixed': '#001b3c',
+        'on-primary-fixed-variant': '#004788',
+        'secondary-fixed': '#c1f361',
+        'secondary-fixed-dim': '#a6d647',
+        'on-secondary-fixed': '#131f00',
+        'on-secondary-fixed-variant': '#364e00',
+        'tertiary-fixed': '#d4e3ff',
+        'tertiary-fixed-dim': '#a5c8ff',
+        'on-tertiary-fixed': '#001c3a',
+        'on-tertiary-fixed-variant': '#004785',
+        'background': '#f7fafc',
+        'on-background': '#181c1e',
+        'surface-variant': '#e0e3e5',
+      },
+      borderRadius: {
+        'sm': '0.25rem',
+        'DEFAULT': '0.5rem',
+        'md': '0.75rem',
+        'lg': '1rem',
+        'xl': '1.5rem',
+        'full': '9999px',
+      },
+      spacing: {
+        'container-margin': '24px',
+        'gutter': '20px',
+        'card-padding': '20px',
+        'stack-sm': '8px',
+        'stack-md': '16px',
+        'stack-lg': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'display': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-xl': ['32px', { lineHeight: '1.2', letterSpacing: '0.02em', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '1.3', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '1.4', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '1.6', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'label-caps': ['12px', { lineHeight: '1.2', letterSpacing: '0.05em', fontWeight: '700' }],
+        'data-display': ['36px', { lineHeight: '1', letterSpacing: '-0.02em', fontWeight: '800' }],
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+
+  <!-- <style id="netdiagnostics-viewport-overrides">
+    html, body { min-height: 100%; }
+    body { min-width: 960px; }
+    body > div { min-height: 100vh !important; }
+    main { min-height: 0; }
+    #stages-list { gap: 5px !important; }
+    #stages-list > div { padding: 8px 10px !important; min-height: 48px; }
+    #stages-list > div p:last-child { font-size: 11px; line-height: 1.25; }
+    #detail-output {
+      max-height: 250px;
+      min-height: 180px;
+      overflow: auto;
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 12px;
+    }
+    #detail-command { font-family: Consolas, "Cascadia Code", monospace; }
+    #report-txt-content {
+      max-height: 65vh;
+      overflow: auto;
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 12px;
+    }
+    button:disabled { cursor: not-allowed; }
+    @media (min-width: 1200px) and (min-height: 820px) {
+      main { padding-top: 12px !important; padding-bottom: 12px !important; gap: 12px !important; }
+      main > section[aria-label="Configuração do Diagnóstico"] { padding: 10px 14px !important; }
+      main > section[aria-label="Resumo do monitoramento"] article { padding: 10px 14px !important; }
+      main > section[aria-label="Execução sequencial e saída do comando"] {
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+      main > section[aria-label="Execução sequencial e saída do comando"] > div {
+        min-height: 0;
+      }
+      main > section[aria-label="Execução sequencial e saída do comando"] article {
+        min-height: 0;
+      }
+    }
+    @media (max-width: 1199px), (max-height: 819px) {
+      body { min-width: 0; }
+      main { overflow: visible; }
+      #detail-output { max-height: 360px; }
+    }
+  </style> -->
+
+<!-- Cole este bloco imediatamente antes de </head> -->
+<style id="ajuste-1440x900">
+@media (min-width: 1200px) {
+  /* Tela fixa: nada de rolagem na página */
+  html, body { height: 100%; overflow: hidden; }
+  html body > div { height: 100vh; min-height: 0 !important; overflow: hidden; }
+
+  /* Cabeçalho e logo */
+  html body header > div.h-\[76px\] { height: 68px; }
+  html body header img { height: 56px; width: auto; max-width: 440px; max-height: none; }
+  html body header > div > button { padding: 6px 12px; font-size: 12px; }
+
+  /* Fontes menores */
+  html body .text-body-md { font-size: 12px; line-height: 1.4; }
+  html body .text-body-lg { font-size: 16px; }
+  html body .text-headline-md { font-size: 15px; line-height: 1.3; }
+  html body .text-label-caps { font-size: 10px; }
+
+  /* Estrutura que se adapta à altura da janela */
+  html body main { min-height: 0; overflow: hidden; padding-top: 10px !important; padding-bottom: 10px !important; gap: 10px !important; }
+  html body main > section { flex: 0 0 auto; }
+  html body main > section[aria-label="Configuração do Diagnóstico"] { padding: 8px 12px !important; }
+  html body main > section[aria-label="Resumo do monitoramento"] article { padding: 8px 12px !important; gap: 2px; }
+  html body #overall-summary,
+  html body #metric-dns-tcp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+
+  html body main > section[aria-label="Execução sequencial e saída do comando"] { flex: 1 1 0; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  html body main > section[aria-label="Execução sequencial e saída do comando"] > div { min-height: 0; }
+  html body main > section[aria-label="Execução sequencial e saída do comando"] > div:first-child { padding: 12px; gap: 6px; }
+  html body main article { min-height: 0; }
+  html body main section > div > article { padding: 12px; gap: 8px; }
+
+  /* Etapas compactas */
+  html body #stages-list { flex: 1 1 0; min-height: 0; overflow: auto; gap: 4px !important; }
+  html body #stages-list > div { padding: 3px 8px !important; min-height: 40px; flex-shrink: 0; }
+  html body #stages-list > div p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+  html body #stages-list > div button { width: 26px; height: 26px; }
+
+  /* A saída do comando ocupa o espaço restante e rola por dentro */
+  html body main article > div.flex-1 { min-height: 0; }
+  html body #detail-output { flex: 1 1 0; min-height: 0; max-height: none; font-size: 11px; }
+}
+</style>
+
+
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    
+    
+    <!-- Header Net Diagnostic -->
+    <header class="bg-white border-b border-slate-200">
+      <div class="max-w-[1400px] mx-auto px-6 h-[76px] flex items-center justify-between gap-6">
+
+        <!-- Logo -->
+        <div class="flex items-center min-w-0">
+          <img
+            src="logo_h.png"
+            alt="Net Diagnostic"
+            class="w-[380px] max-w-full h-auto max-h-[58px] object-contain object-left"
+          >
+        </div>
+
+        <!-- Exportar relatório -->
+        <button
+          type="button"
+          onclick="openReportModal()"
+          class="shrink-0 inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md bg-primary text-white hover:opacity-90 font-body text-sm font-medium transition-colors"
+        >
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">
+            description
+          </span>
+          <span>Exportar TXT</span>
+        </button>
+
+      </div>
+    </header>
+
+
+
+    <!-- Main Workspace (sized for 1440x900 without vertical scroll) -->
+    <main class="flex-1 max-w-[1400px] w-full mx-auto px-6 py-4 flex flex-col gap-3.5">
+
+      <!-- 01. Configuração Essencial do Diagnóstico -->
+      <section aria-label="Configuração do Diagnóstico" class="bg-surface-container-lowest border border-outline-variant rounded px-4 py-3 shadow-sm">
+        <form onsubmit="startDiagnostic(); return false;" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+          <!-- Target Domain / IP -->
+          <div class="md:col-span-5">
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1 w-full">
+              <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">Domínio ou IP</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-on-surface-variant text-body-lg pointer-events-none">lan</span>
+                <input id="target-input" type="text" value="google.com.br" placeholder="Ex: api.empresa.com.br ou 200.160.2.3" class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-3 py-1.5 text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+            </label>
+          </div>
+
+          <!-- Packet Count -->
+          <div class="md:col-span-2">
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1 w-full">
+              <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">Pacotes</span>
+              <input id="packets-input" type="number" min="1" max="100" value="20" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-1.5 text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+          </div>
+
+          <!-- Timeout -->
+          <div class="md:col-span-2">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1 w-full">
+              <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">Timeout (ms)</span>
+              <input id="timeout-input" type="number" min="500" max="30000" step="500" value="1000" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-1.5 text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+          </div>
+
+          <!-- Actions: Start / Cancel -->
+          <div class="md:col-span-3 flex items-center gap-2 justify-end">
+            <!-- COMPONENT: button-with-icon -->
+            <button id="btn-start" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded bg-primary text-on-primary font-body font-semibold text-body-md shadow-sm hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="body-md">Iniciar Diagnóstico</span>
+            </button>
+
+            <!-- COMPONENT: button-destructive -->
+            <button id="btn-cancel" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" onclick="cancelDiagnostic()" disabled class="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded bg-error text-on-error font-body font-semibold text-body-md shadow-sm hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error transition-opacity disabled:opacity-40 disabled:cursor-not-allowed">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">stop</span>
+              <span data-design-text-token="body-md">Cancelar</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- 03 & 04. Monitoramento Compacto (Fontes menores) -->
+      <section aria-label="Resumo do monitoramento" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-stretch">
+        <!-- Card 1: Avaliação Consolidada -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded px-4 py-3 shadow-sm flex flex-col justify-between gap-1.5">
+          <header class="flex items-center justify-between gap-2">
+            <h3 data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">Diagnóstico Geral</h3>
+            <span id="overall-badge" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-tertiary-fixed text-on-tertiary-fixed font-label text-label-caps uppercase">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">warning</span>
+              <span data-design-text-token="label-caps">ATENÇÃO</span>
+            </span>
+          </header>
+          <p id="overall-summary" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Nenhum diagnóstico foi executado.</p>
+        </article>
+
+        <!-- Card 2: Latência (Mín / Méd / Máx) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded px-4 py-3 shadow-sm flex flex-col justify-between gap-1">
+          <header class="flex items-center justify-between gap-2">
+            <h3 data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">Latência Média</h3>
+            <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">speed</span>
+          </header>
+          <p id="metric-latency" data-design-text-token="headline-lg" class="font-headline text-headline-md text-on-surface tabular-nums">N/D</p>
+          <p id="metric-latency-range" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">Aguardando execução</p>
+        </article>
+
+        <!-- Card 3: Perda de Pacotes & Timeouts -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded px-4 py-3 shadow-sm flex flex-col justify-between gap-1">
+          <header class="flex items-center justify-between gap-2">
+            <h3 data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">Perda de Pacotes</h3>
+            <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true" data-original-icon="packet_loss">circle</span>
+          </header>
+          <p id="metric-loss" data-design-text-token="headline-lg" class="font-headline text-headline-md text-on-surface tabular-nums">N/D</p>
+          <p id="metric-timeouts" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">Aguardando execução</p>
+        </article>
+
+        <!-- Card 4: HTTP / TLS / DNS -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline-variant rounded px-4 py-3 shadow-sm flex flex-col justify-between gap-1">
+          <header class="flex items-center justify-between gap-2">
+            <h3 data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">Tempo HTTP / TLS</h3>
+            <span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">https</span>
+          </header>
+          <p id="metric-http" data-design-text-token="headline-lg" class="font-headline text-headline-md text-on-surface tabular-nums">N/D</p>
+          <p id="metric-dns-tcp" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums text-balance">DNS · TCP · TLS: aguardando</p>
+        </article>
+      </section>
+
+      <!-- 02. Execução Sequencial (8 Etapas) + Saída em Tempo Real -->
+      <section aria-label="Execução sequencial e saída do comando" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+
+        <!-- Left Column: 8 Sequential Stages (Compact, all 8 visible without scroll) -->
+        <div class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded p-4 shadow-sm flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-md text-on-surface">Etapas</h2>
+            <div class="flex items-center gap-2">
+              <span id="progress-label" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">8/8</span>
+              <!-- COMPONENT: badge-numeric -->
+              <span id="progress-pill" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label text-label-caps tabular-nums">
+                <span data-design-text-token="label-caps">8 / 8</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-2 rounded-full bg-surface-container overflow-hidden" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+            <div id="progress-bar" class="h-full rounded-full bg-primary transition-all duration-300" style="width: 100%;"></div>
+          </div>
+
+          <!-- Stages List -->
+          <div id="stages-list" class="flex flex-col gap-1.5">
+            <!-- Populated by script -->
+          </div>
+        </div>
+
+        <!-- Right Column: Selected Stage Details, Command & Real-time Terminal Output -->
+        <div class="lg:col-span-7 flex flex-col">
+          <article class="h-full bg-surface-container-lowest border border-outline-variant rounded p-4 shadow-sm flex flex-col gap-3">
+            <header class="flex flex-wrap items-center justify-between gap-3 border-b border-outline-variant pb-2.5">
+              <div class="flex items-center gap-2.5">
+                <span id="detail-step-num" data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-primary">Etapa 1 de 8</span>
+                <h2 id="detail-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Identificação da Rede</h2>
+                <span id="detail-badge" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-tertiary-fixed text-on-tertiary-fixed font-label text-label-caps uppercase">
+                  <span data-design-text-token="label-caps">ATENÇÃO</span>
+                </span>
+              </div>
+
+              <button type="button" onclick="retryCurrentStage()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container-high font-body text-body-md transition-colors">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">refresh</span>
+                <span data-design-text-token="body-md">Repetir etapa</span>
+              </button>
+            </header>
+
+            <!-- Technical Interpretation -->
+            <div class="bg-surface-container-low border border-outline-variant rounded px-3 py-2.5 flex items-start gap-2.5">
+              <span class="material-symbols-outlined text-primary text-body-lg mt-0.5" aria-hidden="true">fact_check</span>
+              <p id="detail-evaluation" data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+                Aguardando identificação das interfaces e configurações de rede.
+              </p>
+            </div>
+
+            <!-- Executed Command -->
+            <div class="flex flex-col gap-1">
+              <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">Comando Executado</span>
+              <div class="bg-surface-container border border-outline-variant rounded px-3 py-1.5 flex items-center justify-between gap-2">
+                <code id="detail-command" class="text-body-md text-on-surface break-all">ipconfig /all</code>
+                <button type="button" onclick="copyCommand()" aria-label="Copiar comando" class="text-on-surface-variant hover:text-primary p-1 rounded">
+                  <span class="material-symbols-outlined text-body-lg">content_copy</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Command Output -->
+            <div class="flex-1 flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-caps" class="font-label text-label-caps uppercase text-on-surface-variant">Saída do Comando (Tempo Real)</span>
+                <span id="detail-timestamp" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">Aguardando execução</span>
+              </div>
+              <pre id="detail-output" class="flex-1 bg-inverse-surface text-inverse-on-surface rounded p-3 text-body-md overflow-x-auto leading-snug whitespace-pre-wrap">CONNECTED(00000003)
+depth=2 C = US, O = DigiCert Inc, CN = DigiCert Global Root G2
+verify return:1
+---
+Certificate chain:
+ 0 s:CN = api.pagamentos.com.br
+   i:C = US, O = DigiCert Inc, CN = DigiCert Global G2 TLS RSA SHA256 2020 CA1
+---
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_256_GCM_SHA384
+TLS Handshake duration: 198.4 ms (ATENÇÃO: &gt; 150 ms)
+Verify return code: 0 (ok)</pre>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- 05. Modal de Relatório TXT Consolidado -->
+    <div id="report-modal" hidden class="fixed inset-0 z-50 bg-inverse-surface/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-md shadow-xl max-w-3xl w-full flex flex-col max-h-[620px]" data-stitch-vh="max-h-[0px]===max-h-[75vh]">
+        <header class="px-card-padding py-4 border-b border-outline-variant flex items-center justify-between gap-4">
+          <div>
+            <h3 id="report-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Relatório Técnico Consolidado (.TXT)</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Preserva saídas originais dos comandos, interpretações e etapas não conclusivas.</p>
+          </div>
+          <button type="button" onclick="closeReportModal()" aria-label="Fechar relatório" class="w-9 h-9 rounded flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </header>
+        <div class="p-card-padding overflow-y-auto flex-1">
+          <pre id="report-txt-content" class="bg-surface-container-low border border-outline-variant rounded p-4 text-body-md text-on-surface whitespace-pre-wrap leading-relaxed"></pre>
+        </div>
+        <footer class="px-card-padding py-3 border-t border-outline-variant flex items-center justify-end gap-3">
+          <button type="button" onclick="closeReportModal()" class="px-4 py-2 rounded bg-surface-container-low text-on-surface border border-outline-variant font-body text-body-md font-medium hover:bg-surface-container-high">
+            <span data-design-text-token="body-md">Fechar</span>
+          </button>
+          <button type="button" onclick="saveReportText()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary font-body text-body-md font-semibold hover:bg-primary-container">
+            <span id="save-report-label">Salvar .TXT</span>
+          </button>
+          <button type="button" onclick="copyReportText()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary font-body text-body-md font-semibold hover:bg-primary-container">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">content_copy</span>
+            <span id="copy-report-label" data-design-text-token="body-md">Copiar Relatório TXT</span>
+          </button>
+        </footer>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+const stagesData = [
+    {
+      id: 1,
+      name: 'Identificação da Rede',
+      status: 'AGUARDANDO',
+      metric: 'Não executado',
+      evaluation: 'Aguardando identificação da interface de rede.',
+      command: 'ipconfig /all',
+      timestamp: '—',
+      output: 'Aguardando execução da etapa.'
+    },
+    {
+      id: 2,
+      name: 'Conectividade Local',
+      status: 'AGUARDANDO',
+      metric: 'Não executado',
+      evaluation: 'Aguardando teste de comunicação com o gateway.',
+      command: 'ping -n 20 <gateway>',
+      timestamp: '—',
+      output: 'Aguardando execução da etapa.'
+    },
+    {
+      id: 3,
+      name: 'Resolução DNS',
+      status: 'AGUARDANDO',
+      metric: 'Não executado',
+      evaluation: 'Aguardando execução da etapa.',
+      command: 'nslookup <destino>',
+      timestamp: '—',
+      output: 'Aguardando execução da etapa.'
+    },
+    {
+      id: 4,
+      name: 'Conectividade Externa',
+      status: 'AGUARDANDO',
+      metric: 'Não executado',
+      evaluation: 'Aguardando execução da etapa.',
+      command: 'ping -n 20 8.8.8.8',
+      timestamp: '—',
+      output: 'Aguardando execução da etapa.'
+    },
+    {
+      id: 5,
+      name: 'Rastreamento de Rota',
+      status: 'AGUARDANDO',
+      metric: 'Não executado',
+      evaluation: 'Aguardando execução da etapa.',
+      command: 'tracert -d 8.8.8.8',
+      timestamp: '—',
+      output: 'Aguardando execução da etapa.'
+    },
+    {
+      id: 6,
+      name: 'Conectividade TCP',
+      status: 'AGUARDANDO',
+      metric: 'Não executado',
+      evaluation: 'Aguardando execução da etapa.',
+      command: 'Test-NetConnection <host> -Port 443',
+      timestamp: '—',
+      output: 'Aguardando execução da etapa.'
+    },
+    {
+      id: 7,
+      name: 'Diagnóstico HTTP/SSL',
+      status: 'AGUARDANDO',
+      metric: 'Não executado',
+      evaluation: 'Aguardando execução da etapa.',
+      command: 'curl.exe <destino>',
+      timestamp: '—',
+      output: 'Aguardando execução da etapa.'
+    },
+    {
+      id: 8,
+      name: 'Consolidação',
+      status: 'AGUARDANDO',
+      metric: 'Não executado',
+      evaluation: 'Aguardando consolidação das evidências.',
+      command: 'Consolidação dos resultados',
+      timestamp: '—',
+      output: 'Aguardando execução das etapas anteriores.'
+    }
+  ];
+
+    let selectedStageId = 7;
+    let reportMeta = null;
+
+    function badgeClasses(status) {
+      if (status === 'NORMAL') return 'bg-secondary-container text-on-secondary-container';
+      if (status === 'ATENÇÃO') return 'bg-tertiary-fixed text-on-tertiary-fixed';
+      if (status === 'CRÍTICO') return 'bg-error-container text-on-error-container';
+      if (status === 'EXECUTANDO') return 'bg-primary-fixed text-on-primary-fixed';
+      return 'bg-surface-container text-on-surface-variant';
+    }
+
+    function renderStages() {
+      const list = document.getElementById('stages-list');
+      list.innerHTML = stagesData.map(stage => {
+        const isSelected = stage.id === selectedStageId;
+        const borderClass = isSelected ? 'border-primary bg-primary-fixed/25' : 'border-outline-variant bg-surface-container-lowest hover:bg-surface-container-low';
+        return `
+          <div onclick="selectStage(${stage.id})" role="button" tabindex="0" class="flex items-center justify-between gap-3 p-3 rounded border ${borderClass} cursor-pointer transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-6 h-6 rounded-full bg-surface-container text-on-surface font-label text-label-caps flex items-center justify-center shrink-0 tabular-nums">${stage.id}</span>
+              <div class="min-w-0">
+                <p class="font-body text-body-md font-semibold text-on-surface truncate">${stage.name}</p>
+                <p class="font-body text-body-md text-on-surface-variant tabular-nums">${stage.metric}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="px-2 py-0.5 rounded-sm font-label text-label-caps ${badgeClasses(stage.status)}">${stage.status}</span>
+              <button type="button" onclick="event.stopPropagation(); retryStage(${stage.id});" aria-label="Repetir etapa ${stage.name}" class="w-8 h-8 rounded bg-surface-container-low text-on-surface-variant hover:text-primary hover:bg-surface-container-high flex items-center justify-center border border-outline-variant">
+                <span class="material-symbols-outlined text-body-lg">refresh</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectStage(id) {
+      selectedStageId = id;
+      const stage = stagesData.find(s => s.id === id);
+      if (!stage) return;
+      document.getElementById('detail-step-num').textContent = `Etapa ${stage.id} de 8`;
+      document.getElementById('detail-title').textContent = stage.name;
+      const badge = document.getElementById('detail-badge');
+      badge.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded-sm font-label text-label-caps uppercase ${badgeClasses(stage.status)}`;
+      badge.innerHTML = `<span data-design-text-token="label-caps">${stage.status}</span>`;
+      document.getElementById('detail-evaluation').textContent = stage.evaluation;
+      document.getElementById('detail-command').textContent = stage.command;
+      document.getElementById('detail-timestamp').textContent = stage.timestamp;
+      document.getElementById('detail-output').textContent = stage.output;
+      renderStages();
+    }
+
+    function toggleRef(btn, host) {
+      const isSelected = btn.classList.contains('bg-primary-fixed');
+      if (isSelected) {
+        btn.className = 'px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface-variant font-body text-body-md font-medium border border-outline-variant hover:bg-surface-container-high transition-colors';
+      } else {
+        btn.className = 'px-2.5 py-1 rounded-sm bg-primary-fixed text-on-primary-fixed font-body text-body-md font-medium border border-primary/20 hover:bg-primary-fixed-dim transition-colors';
+      }
+    }
+
+    
+  
+    function consolidateDiagnostic(stages) {
+      const get = id => stages.find(stage => stage.id === id);
+      const status = id => String(get(id)?.status || '').toUpperCase();
+      const s = { network: status(1), gateway: status(2), dns: status(3), external: status(4), route: status(5), tcp: status(6), http: status(7) };
+      const evidence = [];
+      const recommendations = [];
+      const completed = stages.filter(stage => stage.id <= 7 && !['AGUARDANDO', 'EXECUTANDO'].includes(String(stage.status).toUpperCase())).length;
+      const isAttention = value => ['ATENÇÃO', 'ATENCAO'].includes(value);
+      const isCritical = value => ['CRÍTICO', 'CRITICO'].includes(value);
+
+      evidence.push(s.network === 'NORMAL' ? 'Interface de rede ativa identificada.' : 'A identificação da interface de rede não foi concluída de forma válida.');
+      evidence.push(s.gateway === 'NORMAL' ? 'Comunicação com o gateway local estabelecida.' : `Conectividade com o gateway: ${get(2)?.status || 'sem resultado'}.`);
+      evidence.push(s.dns === 'NAO_APLICAVEL' ? 'DNS não aplicável: o destino informado é um endereço IP.' : `Resolução DNS: ${get(3)?.status || 'sem resultado'}.`);
+      evidence.push(`Conectividade externa por ICMP: ${get(4)?.status || 'sem resultado'}.`);
+      evidence.push(`Rastreamento de rota: ${get(5)?.status || 'sem resultado'}. Hops sem resposta não comprovam perda no destino.`);
+      evidence.push(`Conectividade TCP: ${get(6)?.status || 'sem resultado'}.`);
+      evidence.push(`Diagnóstico HTTP/SSL: ${get(7)?.status || 'sem resultado'}. ${get(7)?.evaluation || ''}`);
+
+      if (s.gateway !== 'NORMAL') recommendations.push('Verifique a conexão local, o cabo ou Wi-Fi, o roteador e a comunicação com o gateway.');
+      if (isAttention(s.dns) || isCritical(s.dns)) recommendations.push('Revise o DNS configurado e compare as consultas com servidores DNS públicos.');
+      if (isAttention(s.external) || isCritical(s.external)) recommendations.push('Valide os resultados ICMP em conjunto com TCP e HTTP/HTTPS, pois ICMP pode ser filtrado.');
+      if (isAttention(s.tcp) || isCritical(s.tcp)) recommendations.push('Verifique disponibilidade do serviço, porta testada, firewall, proxy e políticas de rede.');
+      if (isAttention(s.http) || isCritical(s.http)) recommendations.push('Verifique o código HTTP, o certificado TLS e a disponibilidade do servidor de destino.');
+
+      let finalStatus = 'INCONCLUSIVO';
+      let summary = 'Não foi possível reunir evidências suficientes para classificar a conectividade.';
+      const essentialIncomplete = s.network !== 'NORMAL' || !['NORMAL', 'ATENÇÃO', 'ATENCAO', 'CRÍTICO', 'CRITICO'].includes(s.gateway) || completed < 7;
+      const endToEndOk = s.tcp === 'NORMAL' && s.http === 'NORMAL';
+      const endToEndPartial = s.tcp === 'NORMAL' || s.http === 'NORMAL';
+      const gatewayCritical = isCritical(s.gateway) || s.gateway === 'ERRO';
+      const httpCritical = isCritical(s.http);
+
+      if (essentialIncomplete) {
+        finalStatus = 'INCONCLUSIVO';
+        summary = 'Diagnóstico inconclusivo: uma ou mais etapas essenciais não produziram evidências suficientes.';
+      } else if (gatewayCritical || httpCritical) {
+        finalStatus = 'CRÍTICO';
+        summary = gatewayCritical
+          ? 'Condição crítica na conectividade local: a comunicação com o gateway apresentou falha relevante.'
+          : 'Condição crítica no diagnóstico HTTP/SSL: foi identificada uma falha crítica na comunicação com o destino.';
+      } else if (endToEndOk) {
+        const auxiliaryWarnings = isAttention(s.gateway) || isAttention(s.dns) || isCritical(s.dns) || isAttention(s.external) || isCritical(s.external) || isAttention(s.tcp) || isAttention(s.http);
+        finalStatus = auxiliaryWarnings ? 'ATENÇÃO' : 'NORMAL';
+        summary = auxiliaryWarnings
+          ? 'Conectividade funcional com ressalvas: TCP e HTTP/HTTPS responderam, mas existem alertas em verificações auxiliares.'
+          : 'Conectividade normal: a rede local, a conexão TCP e a comunicação HTTP/HTTPS apresentaram resultados satisfatórios.';
+      } else if (endToEndPartial) {
+        finalStatus = 'ATENÇÃO';
+        summary = 'Conectividade parcialmente confirmada: TCP ou HTTP/HTTPS respondeu, mas a outra verificação não foi conclusiva.';
+      } else if (isCritical(s.tcp) && (isAttention(s.http) || httpCritical || s.http === 'INCONCLUSIVO')) {
+        finalStatus = 'CRÍTICO';
+        summary = 'Possível indisponibilidade no acesso ao serviço: TCP e HTTP/HTTPS não confirmaram comunicação funcional.';
+      } else if (isAttention(s.dns) || isCritical(s.dns) || isAttention(s.external) || isCritical(s.external) || isAttention(s.tcp) || isAttention(s.http)) {
+        finalStatus = 'ATENÇÃO';
+        summary = 'Foram identificadas falhas ou degradações em verificações de rede. Consulte as evidências para localizar a camada afetada.';
+      }
+
+      if (finalStatus === 'NORMAL') recommendations.push('Nenhuma ação corretiva indicada pelos testes executados.');
+      if (finalStatus === 'INCONCLUSIVO') recommendations.push('Repita o diagnóstico e confirme se o destino está acessível e se os testes não são bloqueados por políticas de rede.');
+      return {
+        status: finalStatus,
+        summary,
+        metric: `${completed}/7 etapas anteriores processadas · ${finalStatus}`,
+        completedStages: completed,
+        evidence,
+        recommendations: [...new Set(recommendations)],
+        stageStatuses: Object.fromEntries(stages.filter(stage => stage.id <= 7).map(stage => [stage.name, stage.status])),
+        interpretationNotes: [
+          'Falha de ping/ICMP isolada não comprova indisponibilidade quando TCP e HTTP/HTTPS funcionam.',
+          'Saltos sem resposta no traceroute não comprovam perda de pacotes no destino.',
+          'Conexão TCP estabelecida confirma handshake, não mede qualidade ou desempenho da aplicação.',
+          'Resultados DNS diferentes podem ocorrer por CDN ou DNS geográfico.'
+        ]
+      };
+    }
+
+    async function runStage1() {
+        // =========================================
+        // FASE 1 — IDENTIFICAÇÃO DA REDE
+        // =========================================
+
+        const networkStage = stagesData.find(stage => stage.id === 1);
+
+        networkStage.status = 'EXECUTANDO';
+        networkStage.evaluation = 'Identificando interfaces e configurações de rede.';
+        networkStage.output = 'Executando ipconfig /all...';
+
+        selectStage(1);
+        updateProgress(1, 'Executando identificação da rede');
+
+        const networkResult =
+          await window.netDiagnostics.identifyNetwork();
+      checkCancelled();
+
+        networkStage.timestamp = formatTimestamp(new Date());
+
+        networkStage.command = networkResult.command;
+        networkStage.output = networkResult.rawOutput;
+
+        if (!networkResult.success || !networkResult.activeInterface) {
+          networkStage.status = 'INCONCLUSIVO';
+          networkStage.metric = 'Interface ativa não identificada';
+          networkStage.evaluation =
+            'Não foi possível identificar uma interface com IPv4 e gateway válidos.';
+
+          selectStage(1);
+          updateOverallStatus(
+            'INCONCLUSIVO',
+            networkStage.evaluation
+          );
+
+          return;
+        }
+
+        const activeInterface = networkResult.activeInterface;
+
+        ctx.dns = activeInterface.dns;
+        const gateway = activeInterface.gateway.find(ip =>
+          /^\d{1,3}(\.\d{1,3}){3}$/.test(ip)
+        );
+
+        networkStage.status = 'NORMAL';
+        networkStage.metric =
+          `${activeInterface.ipv4.join(', ')} · Gateway ${gateway || 'não identificado'}`;
+
+        networkStage.evaluation =
+          `Interface identificada: ${activeInterface.name}. IPv4: ${activeInterface.ipv4.join(', ')}. Gateway: ${gateway || 'não identificado'}.`;
+
+        selectStage(1);
+
+        if (!gateway) {
+          networkStage.status = 'INCONCLUSIVO';
+          networkStage.evaluation =
+            'Interface identificada, mas nenhum gateway IPv4 foi encontrado.';
+
+          selectStage(1);
+          updateOverallStatus('INCONCLUSIVO', networkStage.evaluation);
+
+          return;
+        }
+        ctx.gateway = gateway;
+    }
+
+    async function runStage2() {
+        // =========================================
+        // FASE 2 — CONECTIVIDADE LOCAL
+        // =========================================
+
+        const gateway = ctx.gateway;
+        const gatewayStage = stagesData.find(stage => stage.id === 2);
+
+        gatewayStage.status = 'EXECUTANDO';
+        gatewayStage.command = `ping -n ${document.getElementById('packets-input').value} -w ${document.getElementById('timeout-input').value} ${gateway}`;
+        gatewayStage.evaluation =
+          `Testando comunicação com o gateway ${gateway}.`;
+        gatewayStage.output = 'Executando teste de conectividade...';
+
+        selectStage(2);
+        updateProgress(2, 'Executando conectividade local');
+
+        const packets = Number(
+          document.getElementById('packets-input').value
+        );
+
+        const timeoutMs = Number(
+          document.getElementById('timeout-input').value
+        );
+
+        const gatewayResult =
+          await window.netDiagnostics.testGateway(
+            gateway,
+            packets,
+            timeoutMs
+          );
+      checkCancelled();
+
+        gatewayStage.timestamp = formatTimestamp(new Date());
+        gatewayStage.command = gatewayResult.command;
+        gatewayStage.output = gatewayResult.rawOutput;
+
+        const statusMap = {
+          NORMAL: 'NORMAL',
+          ATENCAO: 'ATENÇÃO',
+          CRITICO: 'CRÍTICO',
+          INCONCLUSIVO: 'INCONCLUSIVO'
+        };
+
+        gatewayStage.status =
+          statusMap[gatewayResult.status] || 'INCONCLUSIVO';
+
+        gatewayStage.metric =
+          gatewayResult.latencyAverage !== null
+            ? `${gatewayResult.latencyAverage} ms · ${gatewayResult.lossPercentage.toFixed(1)}% perda`
+            : `${gatewayResult.lossPercentage.toFixed(1)}% perda`;
+
+        gatewayStage.evaluation = gatewayResult.evaluation;
+
+        updateGatewayMetrics(gatewayResult);
+
+        selectStage(2);
+
+        updateProgress(2, '2 de 8 etapas processadas');
+
+        updateOverallStatus(
+          gatewayResult.status,
+          `Fases 1 e 2 executadas. Gateway ${gateway}: ${gatewayResult.evaluation}`
+        );
+    }
+
+    async function runStage3() {
+      // =========================================
+      // FASE 3 — RESOLUÇÃO DNS
+      // =========================================
+
+      const dnsStage = stagesData.find(stage => stage.id === 3);
+
+      const target = ctx.target;
+
+      dnsStage.status = 'EXECUTANDO';
+      dnsStage.command = `Consulta DNS A: ${target}`;
+      dnsStage.evaluation = 'Consultando os servidores DNS configurados e públicos.';
+      dnsStage.output = 'Executando consultas DNS...';
+
+      selectStage(3);
+      updateProgress(3, 'Executando resolução DNS');
+
+      // Identifica se o destino informado é um IP.
+      let targetHostname = target;
+
+      try {
+        const targetUrl = target.includes('://')
+          ? new URL(target)
+          : new URL(`https://${target}`);
+
+        targetHostname = targetUrl.hostname.replace(/^\[|\]$/g, '');
+      } catch {
+        targetHostname = target;
+      }
+
+      const isIpAddress =
+        /^\d{1,3}(\.\d{1,3}){3}$/.test(targetHostname) ||
+        targetHostname.includes(':');
+
+      if (isIpAddress) {
+        dnsStage.status = 'NAO_APLICAVEL';
+        dnsStage.metric = 'Não aplicável';
+        dnsStage.evaluation =
+          'O destino informado é um endereço IP. A resolução DNS não é necessária para este destino.';
+        dnsStage.output = 'Consulta DNS não executada: destino informado é um IP.';
+
+        dnsStage.timestamp = formatTimestamp(new Date());
+
+        selectStage(3);
+        updateProgress(3, '3 de 8 etapas processadas');
+
+        updateOverallStatus(
+          'INCONCLUSIVO',
+          `Fases 1 e 2 concluídas. Fase 3 não aplicável: destino informado é um IP.`
+        );
+      } else {
+        const dnsResult = await window.netDiagnostics.testDns(
+          target,
+          ctx.dns
+        );
+      checkCancelled();
+
+        const dnsStatusMap = {
+          NORMAL: 'NORMAL',
+          ATENCAO: 'ATENÇÃO',
+          CRITICO: 'CRÍTICO',
+          INCONCLUSIVO: 'INCONCLUSIVO',
+          NAO_APLICAVEL: 'NAO_APLICAVEL'
+        };
+
+        dnsStage.status =
+          dnsStatusMap[dnsResult.status] || 'INCONCLUSIVO';
+
+        dnsStage.timestamp = formatTimestamp(new Date());
+        dnsStage.command = dnsResult.command;
+        dnsStage.evaluation = dnsResult.evaluation;
+
+        dnsStage.metric = dnsResult.results
+          .map(result =>
+            `${result.type}: ${result.success ? 'OK' : 'FALHA'}`
+          )
+          .join(' · ');
+
+        dnsStage.output = JSON.stringify(
+          dnsResult.results,
+          null,
+          2
+        );
+
+        const successfulQueries = dnsResult.results
+          .filter(result => result.success)
+          .map(result =>
+            `${result.type} (${result.server}): ${result.resolvedAddresses.join(', ')} · ${result.responseTimeMs} ms`
+          );
+
+        document.getElementById('metric-dns-tcp').textContent =
+          successfulQueries.length > 0
+            ? successfulQueries.join(' | ')
+            : 'Nenhuma consulta DNS concluída';
+
+        selectStage(3);
+
+        updateProgress(3, '3 de 8 etapas processadas');
+
+        updateOverallStatus(
+          dnsResult.status,
+          `Fases 1, 2 e 3 executadas. DNS: ${dnsResult.evaluation}`
+        );
+      }
+    }
+
+    async function runStage4() {
+      // =========================================
+      // FASE 4 — CONECTIVIDADE EXTERNA
+      // =========================================
+
+      const packets = Number(document.getElementById('packets-input').value);
+      const timeoutMs = Number(document.getElementById('timeout-input').value);
+      const connectivityStage = stagesData.find(
+        stage => stage.id === 4
+      );
+
+      const connectivityTarget =
+        ctx.target;
+
+      connectivityStage.status = 'EXECUTANDO';
+      connectivityStage.command = 'ping -n <pacotes> -w <timeout> <destinos>';
+      connectivityStage.evaluation =
+        'Testando conectividade com destinos externos.';
+      connectivityStage.output = 'Executando testes de conectividade externa...';
+
+      selectStage(4);
+      updateProgress(4, 'Executando conectividade externa');
+
+      const connectivityResult =
+        await window.netDiagnostics.testConnectivity(
+          connectivityTarget,
+          packets,
+          timeoutMs
+        );
+      checkCancelled();
+
+      const connectivityStatusMap = {
+        NORMAL: 'NORMAL',
+        ATENCAO: 'ATENÇÃO',
+        CRITICO: 'CRÍTICO',
+        INCONCLUSIVO: 'INCONCLUSIVO'
+      };
+
+      connectivityStage.timestamp = formatTimestamp(new Date());
+      connectivityStage.command = connectivityResult.command;
+      connectivityStage.status =
+        connectivityStatusMap[connectivityResult.status] ||
+        'INCONCLUSIVO';
+
+      connectivityStage.evaluation =
+        connectivityResult.evaluation;
+
+      connectivityStage.metric = connectivityResult.results
+        .map(result => {
+          const received =
+            `${result.packetsReceived}/${result.packetsSent} recebidos`;
+
+          return `${result.type}: ${received} · ${result.lossPercentage.toFixed(1)}% perda`;
+        })
+        .join(' | ');
+
+      connectivityStage.output = JSON.stringify(
+        connectivityResult.results,
+        null,
+        2
+      );
+
+      selectStage(4);
+
+      updateProgress(4, '4 de 8 etapas processadas');
+
+      updateOverallStatus(
+        connectivityResult.status,
+        `Fases 1 a 4 executadas. Conectividade externa: ${connectivityResult.evaluation}`
+      );
+    }
+
+    async function runStage5() {
+      // =========================================
+      // FASE 5 — RASTREAMENTO DE ROTA
+      // =========================================
+
+      const tracerouteStage = stagesData.find(
+        stage => stage.id === 5
+      );
+
+      const tracerouteTarget =
+        ctx.target;
+
+      const maxHops = 30;
+      const timeoutPerHopMs = 1000;
+
+      tracerouteStage.status = 'EXECUTANDO';
+      tracerouteStage.command =
+        `tracert -d -h ${maxHops} -w ${timeoutPerHopMs} <destino>`;
+      tracerouteStage.evaluation =
+        'Rastreando os saltos entre o computador e os destinos externos.';
+      tracerouteStage.output =
+        'Executando rastreamento de rota...';
+
+      selectStage(5);
+      updateProgress(5, 'Executando rastreamento de rota');
+
+      const tracerouteResult =
+        await window.netDiagnostics.testTraceroute(
+          tracerouteTarget,
+          maxHops,
+          timeoutPerHopMs
+        );
+      checkCancelled();
+
+      const tracerouteStatusMap = {
+        NORMAL: 'NORMAL',
+        ATENCAO: 'ATENÇÃO',
+        INCONCLUSIVO: 'INCONCLUSIVO'
+      };
+
+      tracerouteStage.timestamp = formatTimestamp(new Date());
+      tracerouteStage.command = tracerouteResult.command;
+
+      tracerouteStage.status =
+        tracerouteStatusMap[tracerouteResult.status] ||
+        'INCONCLUSIVO';
+
+      tracerouteStage.evaluation =
+        tracerouteResult.evaluation;
+
+      tracerouteStage.metric = tracerouteResult.results
+        .map(result => {
+          const destination = result.destinationReached
+            ? 'Destino alcançado'
+            : 'Destino não alcançado';
+
+          return `${result.type}: ${destination} · ${result.respondingHops}/${result.totalHops} saltos respondendo`;
+        })
+        .join(' | ');
+
+      tracerouteStage.output = JSON.stringify(
+        tracerouteResult.results,
+        null,
+        2
+      );
+
+      selectStage(5);
+
+      updateProgress(5, '5 de 8 etapas processadas');
+
+      updateOverallStatus(
+        tracerouteResult.status,
+        `Fases 1 a 5 executadas. Rastreamento de rota: ${tracerouteResult.evaluation}`
+      );
+    }
+
+    async function runStage6() {
+      // =========================================
+      // FASE 6 — CONECTIVIDADE TCP
+      // =========================================
+
+      const tcpStage = stagesData.find(
+        stage => stage.id === 6
+      );
+
+      const tcpTarget =
+        ctx.target;
+
+      const tcpPorts = [443];
+      const tcpTimeoutMs = 5000;
+
+      tcpStage.status = 'EXECUTANDO';
+      tcpStage.command = 'TCP connect <destino>:<porta>';
+      tcpStage.evaluation =
+        'Verificando o estabelecimento de conexões TCP.';
+      tcpStage.output =
+        'Executando testes de conectividade TCP...';
+
+      selectStage(6);
+      updateProgress(6, 'Executando conectividade TCP');
+
+      const tcpResult =
+        await window.netDiagnostics.testTcp(
+          tcpTarget,
+          tcpPorts,
+          tcpTimeoutMs
+        );
+      checkCancelled();
+
+      const tcpStatusMap = {
+        NORMAL: 'NORMAL',
+        ATENCAO: 'ATENÇÃO',
+        CRITICO: 'CRÍTICO',
+        INCONCLUSIVO: 'INCONCLUSIVO'
+      };
+
+      tcpStage.timestamp = formatTimestamp(new Date());
+      tcpStage.command = tcpResult.command;
+
+      tcpStage.status =
+        tcpStatusMap[tcpResult.status] ||
+        'INCONCLUSIVO';
+
+      tcpStage.evaluation = tcpResult.evaluation;
+
+      tcpStage.metric = tcpResult.results
+        .map(result => {
+          const ports = result.results
+            .map(portResult => {
+              if (portResult.connected) {
+                return `${portResult.port}: conectado (${portResult.responseTimeMs} ms)`;
+              }
+
+              return `${portResult.port}: ${portResult.errorCode || 'sem resposta'}`;
+            })
+            .join(', ');
+
+          return `${result.type}: ${ports}`;
+        })
+        .join(' | ');
+
+      tcpStage.output = JSON.stringify(
+        tcpResult.results,
+        null,
+        2
+      );
+
+      selectStage(6);
+
+      updateProgress(6, '6 de 8 etapas processadas');
+
+      updateOverallStatus(
+        tcpResult.status,
+        `Fases 1 a 6 executadas. Conectividade TCP: ${tcpResult.evaluation}`
+      );
+    }
+
+    async function runStage7() {
+    // =========================================
+    // FASE 7 — DIAGNÓSTICO HTTP/SSL
+    // =========================================
+
+    const httpStage = stagesData.find(
+      stage => stage.id === 7
+    );
+
+    const httpTarget =
+      ctx.target;
+
+    const httpTimeoutMs = 15000;
+
+    httpStage.status = 'EXECUTANDO';
+    httpStage.command = 'curl.exe -L -w <metricas> <destino>';
+    httpStage.evaluation =
+      'Verificando comunicação HTTP, certificado TLS e tempos de resposta.';
+    httpStage.output = 'Executando diagnóstico HTTP/SSL...';
+
+    selectStage(7);
+    updateProgress(7, 'Executando diagnóstico HTTP/SSL · 88%');
+
+    const httpResult = await window.netDiagnostics.testHttp(
+      httpTarget,
+      httpTimeoutMs
+    );
+      checkCancelled();
+
+    const httpStatusMap = {
+      NORMAL: 'NORMAL',
+      ATENCAO: 'ATENÇÃO',
+      CRITICO: 'CRÍTICO',
+      INCONCLUSIVO: 'INCONCLUSIVO'
+    };
+
+    const httpData = httpResult.result;
+
+    httpStage.timestamp = formatTimestamp(new Date());
+    httpStage.command = httpResult.command;
+    httpStage.status =
+      httpStatusMap[httpResult.status] || 'INCONCLUSIVO';
+
+    httpStage.evaluation = httpResult.evaluation;
+
+    httpStage.metric = [
+      `HTTP: ${httpData.httpStatusCode ?? 'Sem resposta'}`,
+      `DNS: ${httpData.dnsTimeMs ?? 'N/D'} ms`,
+      `TCP: ${httpData.tcpTimeMs ?? 'N/D'} ms`,
+      `TLS: ${httpData.tlsTimeMs ?? 'N/D'} ms`,
+      `TTFB: ${httpData.ttfbMs ?? 'N/D'} ms`,
+      `Total: ${httpData.totalTimeMs ?? 'N/D'} ms`
+    ].join(' | ');
+
+    httpStage.output = JSON.stringify(
+      httpResult,
+      null,
+      2
+    );
+
+    selectStage(7);
+
+    updateProgress(7, '7 de 8 etapas processadas');
+
+    updateOverallStatus(
+      httpResult.status,
+      `Fases 1 a 7 executadas. Diagnóstico HTTP/SSL: ${httpResult.evaluation}`
+    );
+    }
+
+    function runStage8() {
+    // FASE 8 — CONSOLIDAÇÃO DAS EVIDÊNCIAS
+    const consolidationStage = stagesData.find(stage => stage.id === 8);
+    consolidationStage.status = 'EXECUTANDO';
+    consolidationStage.metric = 'Analisando evidências das etapas 1 a 7';
+    consolidationStage.evaluation = 'Correlacionando conectividade local, DNS, acesso externo, TCP e HTTP/SSL.';
+    consolidationStage.output = 'Consolidando resultados...';
+    consolidationStage.timestamp = formatTimestamp(new Date());
+    selectStage(8);
+    updateProgress(8, 'Consolidando diagnóstico · 100%');
+
+    const consolidated = consolidateDiagnostic(stagesData);
+    consolidationStage.status = consolidated.status;
+    consolidationStage.metric = consolidated.metric;
+    consolidationStage.evaluation = consolidated.summary;
+    consolidationStage.output = JSON.stringify(consolidated, null, 2);
+    consolidationStage.timestamp = formatTimestamp(new Date());
+    updateOverallStatus(consolidated.status, consolidated.summary);
+    selectStage(8);
+    updateProgress(8, 'Diagnóstico concluído');
+    }
+
+    const stageRunners = [runStage1, runStage2, runStage3, runStage4, runStage5, runStage6, runStage7];
+    const initialStages = stagesData.map(stage => ({ ...stage }));
+    const metricIds = { 2: ['metric-latency', 'metric-latency-range', 'metric-loss', 'metric-timeouts'], 3: ['metric-dns-tcp'], 7: ['metric-http'] };
+    const initialMetrics = Object.fromEntries(Object.values(metricIds).flat()
+      .map(id => [id, document.getElementById(id).textContent]));
+    let ctx = { target: '', gateway: null, dns: [] };
+    let busy = false;
+    let cancelled = false;
+
+    function checkCancelled() {
+      if (cancelled) throw new Error('Execução cancelada pelo operador.');
+    }
+
+    function resetStages(ids) {
+      ids.forEach(id => {
+        Object.assign(stagesData[id - 1], initialStages[id - 1]);
+        (metricIds[id] || []).forEach(metric => {
+          document.getElementById(metric).textContent = initialMetrics[metric];
+        });
+      });
+    }
+
+    async function execute(task) {
+      busy = true;
+      cancelled = false;
+      document.getElementById('btn-start').disabled = true;
+      document.getElementById('btn-cancel').disabled = false;
+      try {
+        await task();
+      } catch (error) {
+        const current = stagesData.find(stage => stage.status === 'EXECUTANDO');
+        const message = cancelled
+          ? 'Execução cancelada pelo operador.'
+          : error instanceof Error ? error.message : 'Erro inesperado durante o diagnóstico.';
+        if (current) {
+          current.status = cancelled ? 'AGUARDANDO' : 'ERRO';
+          current.metric = cancelled ? 'Cancelado' : 'Falha na execução';
+          current.evaluation = message;
+          current.output = message;
+          current.timestamp = formatTimestamp(new Date());
+          selectStage(current.id);
+        }
+        updateOverallStatus('INCONCLUSIVO', message);
+        if (cancelled) document.getElementById('progress-label').textContent = message;
+      } finally {
+        busy = false;
+        document.getElementById('btn-start').disabled = false;
+        document.getElementById('btn-cancel').disabled = true;
+      }
+    }
+
+    function startDiagnostic() {
+      if (busy) return;
+      return execute(async () => {
+        ctx = { target: document.getElementById('target-input').value.trim(), gateway: null, dns: [] };
+        resetStages([1, 2, 3, 4, 5, 6, 7, 8]);
+        updateProgress(0, 'Preparando diagnóstico · 0%');
+        updateOverallStatus('INCONCLUSIVO', 'Diagnóstico em execução.');
+        for (const run of stageRunners) {
+          checkCancelled();
+          await run();
+          // Sem gateway não há como prosseguir.
+          if (!ctx.gateway) return;
+        }
+        runStage8();
+      });
+    }
+
+    function cancelDiagnostic() {
+      if (!busy) return;
+      cancelled = true;
+      document.getElementById('btn-cancel').disabled = true;
+      document.getElementById('progress-label').textContent = 'Cancelando...';
+      window.netDiagnostics.cancelDiagnostic();
+    }
+
+    function retryStage(id) {
+      if (busy) return;
+      if ((id === 2 || id === 3) && !ctx.gateway) {
+        updateOverallStatus('INCONCLUSIVO', 'Execute primeiro a etapa 1 (Identificação da Rede).');
+        return;
+      }
+      return execute(async () => {
+        const target = document.getElementById('target-input').value.trim();
+        // Resultados que deixaram de valer: nova rede ou novo destino.
+        if (id === 1) {
+          ctx.gateway = null;
+          resetStages([2, 3, 4, 5, 6, 7]);
+        } else if (ctx.target && target !== ctx.target) {
+          resetStages([3, 4, 5, 6, 7].filter(other => other !== id));
+        }
+        ctx.target = target;
+        resetStages([8]);
+        if (id < 8) {
+          resetStages([id]);
+          await stageRunners[id - 1]();
+          checkCancelled();
+        }
+        runStage8();
+        selectStage(id);
+        const done = stagesData.filter(stage => stage.status !== 'AGUARDANDO').length;
+        updateProgress(done, `Etapa ${id} repetida · consolidação atualizada`);
+      });
+    }
+
+    function retryCurrentStage() {
+      return retryStage(selectedStageId);
+    }
+
+    function copyCommand() {
+      const cmd = document.getElementById('detail-command').textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(cmd).catch(() => {});
+    }
+
+    function openReportModal() {
+      const target = document.getElementById('target-input').value.trim() || 'google.com.br';
+      reportMeta = { target: ctx.target || target, generatedAt: new Date() };
+      const lines = [
+        '====================================================================',
+        'NETDIAGNOSTICS — RELATÓRIO TÉCNICO DE CONECTIVIDADE',
+        `Data/Hora: ${formatTimestamp(reportMeta.generatedAt)} | Destino: ${reportMeta.target}`,
+        `Diagnóstico Consolidado: ${document.getElementById('overall-badge').textContent.trim()}`,
+        '====================================================================',
+        ''
+      ];
+      stagesData.forEach(s => {
+        lines.push(`[ETAPA ${s.id}/8] ${s.name.toUpperCase()} — STATUS: ${s.status} (${s.metric})`);
+        lines.push(`Avaliação: ${s.evaluation}`);
+        lines.push(`Comando: ${s.command}`);
+        lines.push(`Saída Original:\n${s.output}`);
+        lines.push('--------------------------------------------------------------------');
+      });
+      document.getElementById('report-txt-content').textContent = lines.join('\n');
+      document.getElementById('report-modal').hidden = false;
+    }
+
+    function closeReportModal() {
+      document.getElementById('report-modal').hidden = true;
+    }
+
+    function copyReportText() {
+      const txt = document.getElementById('report-txt-content').textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      const lbl = document.getElementById('copy-report-label');
+      lbl.textContent = 'Copiado!';
+      setTimeout(() => { lbl.textContent = 'Copiar Relatório TXT'; }, 1500);
+    }
+
+    async function saveReportText() {
+      const label = document.getElementById('save-report-label');
+      try {
+        const saved = await window.netDiagnostics.saveReport(
+          document.getElementById('report-txt-content').textContent,
+          reportMeta.target,
+          reportMeta.generatedAt.toISOString()
+        );
+        if (!saved) return;
+        label.textContent = 'Salvo!';
+      } catch {
+        label.textContent = 'Falha ao salvar';
+      }
+      setTimeout(() => { label.textContent = 'Salvar .TXT'; }, 2000);
+    }
+
+    function scrollToHistory() {
+      document.getElementById('historico')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function formatTimestamp(date) {
+      return new Intl.DateTimeFormat('pt-BR', {
+        dateStyle: 'short',
+        timeStyle: 'medium'
+      }).format(date);
+    }
+
+    function updateProgress(stageNumber, description) {
+      const percentage = Math.round((stageNumber / 8) * 100);
+
+      document.getElementById('progress-label').textContent = description;
+      document.getElementById('progress-pill').textContent =
+        `${stageNumber} / 8`;
+
+      document.getElementById('progress-bar').style.width =
+        `${percentage}%`;
+    }
+
+    function updateOverallStatus(status, description) {
+      const badge = document.getElementById('overall-badge');
+
+      const key = String(status).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
+      const labels = {
+        NORMAL: 'NORMAL',
+        ATENCAO: 'ATENÇÃO',
+        CRITICO: 'CRÍTICO',
+        INCONCLUSIVO: 'INCONCLUSIVO'
+      };
+
+      const normalized = labels[key] || 'INCONCLUSIVO';
+
+      badge.className =
+        `inline-flex items-center gap-1.5 px-3 py-1 rounded-sm font-label text-label-caps uppercase ${badgeClasses(normalized)}`;
+
+      badge.textContent = normalized;
+
+      document.getElementById('overall-summary').textContent =
+        description;
+    }
+
+    function updateGatewayMetrics(result) {
+      const average = result.latencyAverage;
+      const minimum = result.latencyMin;
+      const maximum = result.latencyMax;
+
+      document.getElementById('metric-latency').textContent =
+        average !== null ? `${average} ms` : 'N/D';
+
+      document.getElementById('metric-latency-range').textContent =
+        minimum !== null && maximum !== null
+          ? `Mín ${minimum} ms · Máx ${maximum} ms`
+          : 'Latência não disponível';
+
+      document.getElementById('metric-loss').textContent =
+        `${result.lossPercentage.toFixed(1)}%`;
+
+      document.getElementById('metric-timeouts').textContent =
+        `${result.packetsLost}/${result.packetsSent} pacotes perdidos · ${result.packetsLost} falhas`;
+
+    }
+
+
+    renderStages();
+    selectStage(1);
+
+    updateProgress(0, 'Aguardando início do diagnóstico');
+
+    updateOverallStatus(
+      'INCONCLUSIVO',
+      'Nenhum diagnóstico foi executado.'
+    );
+  </script>
+
+
+</body></html>
